@@ -6,7 +6,7 @@
 <title>공타임 이용약관·개인정보처리방침</title>
 <!-- This one file is shown inside the app (설정 → 이용약관·개인정보처리방침) and is also the page to host for the Play Store's privacy policy URL. -->
 <style>
-  :root { color-scheme: light dark; --muted: #6b6760; }
+  :root { color-scheme: light dark; --muted: #6b6760; --line: color-mix(in srgb, currentColor 20%, transparent); }
   @media (prefers-color-scheme: dark) { :root { --muted: #b8b4ac; } }
   body { max-width: 44rem; margin: 0 auto; padding: 24px 20px 48px; font: 16px/1.7 system-ui, -apple-system, "Malgun Gothic", sans-serif; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; }
@@ -14,11 +14,35 @@
   h3 { font-size: 1rem; margin: 20px 0 4px; }
   p, li { margin: 4px 0; }
   .muted { color: var(--muted); font-size: .9rem; }
+  .langbar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; }
+  .langbar button { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 .82rem/1.4 inherit; cursor: pointer; }
+  .langbar button[aria-pressed="true"] { color: CanvasText; border-color: currentColor; background: color-mix(in srgb, currentColor 12%, transparent); }
   table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-  th, td { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  html[lang="ko"] [data-lang="en"], html[lang="en"] [data-lang="ko"] { display: none; }
 </style>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  let stored = '';
+  try {
+    stored = localStorage.getItem('lang') || '';
+    if (stored[0] === '"') stored = JSON.parse(stored);
+  } catch {}
+  const pick = v => v === 'ko' || v === 'en' ? v : '';
+  const lang = pick(q) || pick(stored) || (String(navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+  document.documentElement.lang = lang;
+  document.title = lang === 'en' ? 'GongTime Terms of Service & Privacy Policy' : '공타임 이용약관·개인정보처리방침';
+})();
+</script>
 </head>
 <body>
+<nav class="langbar" aria-label="Language">
+  <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+  <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+</nav>
+
+<article data-lang="ko">
 <h1>공타임 이용약관·개인정보처리방침</h1>
 <p class="muted">시행일: 2026년 12월 11일 · 문의: <span id="contact"><a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></span></p>
 
@@ -85,5 +109,88 @@
 
 <h2>7. 바뀌는 경우</h2>
 <p>이 내용이 바뀌면 앱 업데이트와 이 페이지에 알려요. 중요한 변경은 시행 7일 전에 알려요.</p>
+</article>
+
+<article data-lang="en">
+<h1>GongTime Terms of Service &amp; Privacy Policy</h1>
+<p class="muted">Effective date: December 11, 2026 · Contact: <a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></p>
+
+<h2>1. At a Glance</h2>
+<ul>
+  <li>The developer does not operate a content server. Study records and timelapse videos are stored <b>only on your device</b> by default.</li>
+  <li>If you connect Google Drive, your records and videos are stored in a <b>hidden app folder in your own Google Drive</b>. The developer cannot view this data.</li>
+  <li>When you <b>sign in</b> (Google, email, Kakao, or Naver), your nickname, community ID, and study records (excluding videos) are stored on the account server (Supabase) so you can continue across devices.</li>
+  <li>Study Room camera video is transmitted <b>peer-to-peer directly</b> to people in the same room and is not stored anywhere.</li>
+  <li>Community posts, comments, photos, and Study Room listings are published to <b>public relays (Nostr)</b> and are visible to anyone.</li>
+  <li>The Android app displays Google AdMob ads (banner, interstitial, native, and rewarded).</li>
+</ul>
+
+<h2>2. Information We Process</h2>
+<table>
+  <tr><th>Information</th><th>Where it is stored</th><th>Who can see it</th></tr>
+  <tr><td>Study logs (subjects, duration), planner, timelapse videos</td><td>Your device; also your Google Drive hidden app folder when connected</td><td>Only you</td></tr>
+  <tr><td>Sign-in info: email address, sign-in provider (Google, email, Kakao, Naver) and provider user ID, plus profile display name/photo/email if provided</td><td>Account server (Supabase, managed by the developer)</td><td>Developer only; not visible to other users</td></tr>
+  <tr><td>Signed-in account's nickname, community ID (including private key), study logs, planner, subjects, and D-days</td><td>Account server (Supabase)</td><td>You and the developer (for server administration); not visible to other users</td></tr>
+  <tr><td>Study Room camera video</td><td>Not stored; streamed directly to people in the same room</td><td>People in the same room</td></tr>
+  <tr><td>Study Room voice audio (only when you turn on the mic)</td><td>Not stored; streamed directly to people in the same room</td><td>People in the same room</td></tr>
+  <tr><td>Photo-mode camera snapshots (small stills every few seconds) and study status — only for peers who cannot connect directly (typically on mobile data)</td><td>Encrypted and relayed through public relays without storage</td><td>Only people who can enter the same room (or know the password for locked rooms)</td></tr>
+  <tr><td>Nickname, current subject, and today's / weekly / total study time</td><td>Sent directly to people in the same room</td><td>People in the same room</td></tr>
+  <tr><td>Nickname registration, room name, and presence indicator</td><td>Public relays</td><td>Anyone</td></tr>
+  <tr><td>Community posts, comments, photos, polls, likes, and Study Room chat</td><td>Public relays (chat in password-protected rooms is encrypted)</td><td>Anyone (only people with the password for locked room chat)</td></tr>
+  <tr><td>When participating in Ranking: nickname, daily study time, camera-verified time, and study group tag (derived from the group code, not the code itself)</td><td>Public relays</td><td>Anyone (group rankings can be viewed by anyone with the group code). You can leave anytime from Stats</td></tr>
+  <tr><td>Random app-generated ID (public key)</td><td>Your device, and attached to the public items above</td><td>Anyone (not linked to your real name or phone number)</td></tr>
+  <tr><td>Reports: room name, nickname, reported user's and reporter's IDs, reason, 1 screen capture (Study Room) or post content (Community)</td><td>Account server (Supabase) and the developer's Google Form</td><td>Developer and admins</td></tr>
+  <tr><td>App-wide ban records: banned user's ID and nickname, banning admin, reason, snapshot of their public posts/comments and past reports at the time of the ban, and 1 screen capture (if any)</td><td>Account server (Supabase)</td><td>Admins only</td></tr>
+  <tr><td>Push notification token (Firebase Cloud Messaging) on Android devices with announcement notifications enabled</td><td>Account server (Supabase); notifications are delivered via Google Firebase</td><td>Developer (only for sending announcements). Deleted immediately if you turn off "Announcement notifications" in Settings</td></tr>
+  <tr><td>Advertising ID and ad-related data (Android)</td><td>Google AdMob</td><td>Google (<a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener">Google Ads Policy</a>)</td></tr>
+  <tr><td>Payment information</td><td>Google Play</td><td>Payment processors only; the developer never receives card details</td></tr>
+</table>
+<p>Achievements, study heatmap, session memos, and timetables are stored only on this device (and in your account if signed in). The app does not collect phone numbers, location, or contacts. If you use the app as a guest (without signing in), nothing is saved on the account server except a push token (if enabled) and any submitted reports. The camera is used only for timelapse recording and Study Rooms, and the microphone is used only when you explicitly turn it on.</p>
+
+<h2>3. About Public Relays</h2>
+<p>Community and Study Room listings use public Nostr relays operated by independent organizations and individuals, not by the developer. When you request deletion, most relays remove the data, but some relays or copies already fetched by other users may remain. Please do not post personal information.</p>
+
+<h2>4. Deletion</h2>
+<ul>
+  <li><b>Signed-in account</b>: If you delete your account while signed in, your account server data is deleted after 7 days (or immediately if you choose "Permanently delete right away").</li>
+  <li><b>Account deletion</b>: Using Settings → "Delete account" immediately hides your nickname, community posts/comments, and Study Rooms from others. Rejoining within 7 days restores them; after 7 days, the next time the app starts it sends deletion requests to relays for your posts, comments, photos, votes, likes, chat, rooms, and nickname registration. Choosing "Permanently delete right away" sends deletion requests immediately without waiting.</li>
+  <li><b>Device records</b>: Delete individual entries in Records, or uninstall the app to remove all local data.</li>
+  <li><b>Google Drive records</b>: Open Google Drive → Settings → Manage Apps and delete the hidden app data for "GongTime" (공타임).</li>
+</ul>
+
+<h2>5. Rules of Use (Community &amp; Study Rooms)</h2>
+<ol>
+  <li>Do not post profanity, defamation, harassment, discrimination, explicit or violent content, ads/spam, or illegal material.</li>
+  <li>Only show yourself studying on the Study Room camera. Do not film others without permission or record and redistribute other users' video.</li>
+  <li>Do not post anyone's personal information (real name, contact info, school, photos, etc.).</li>
+  <li>Anyone may report or block users who violate these rules. After reviewing a report, the developer or admins may hide that user across the entire app. Room hosts may kick or permanently ban users from their room.</li>
+  <li>Community and Study Rooms are for users aged <b>14 and older</b>.</li>
+  <li>Authors are responsible for what they post. Because the developer does not run a central content server, not all posts can be pre-screened.</li>
+</ol>
+
+<h2>6. Paid Features &amp; Free Trials</h2>
+<ul>
+  <li>On Android, <b>GongTime PRO</b> is offered through Google Play as <b>Monthly PRO (auto-renewing subscription)</b>, <b>90-Day Exam Pass (non-renewing prepaid plan)</b>, and <b>Lifetime PRO (one-time purchase)</b>.</li>
+  <li>Monthly subscriptions can be canceled anytime at least 24 hours before the next billing date in Google Play Store → <b>Payments &amp; subscriptions</b>; access continues through the end of the paid period.</li>
+  <li>Purchases made with the same Google account can be restored after reinstalling (Settings → Restore purchases). Refunds follow Google Play's refund policy.</li>
+  <li>Free Android users may watch Google AdMob <b>rewarded ads</b> in full to try select PRO features once or for a set duration (3 hours or 24 hours).</li>
+</ul>
+
+<h2>7. Changes to This Policy</h2>
+<p>Changes will be announced through app updates and on this page. Material changes will be announced at least 7 days before taking effect.</p>
+</article>
+
+<script>
+(() => {
+  const btns = document.querySelectorAll('[data-set-lang]');
+  const sync = lang => {
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'GongTime Terms of Service & Privacy Policy' : '공타임 이용약관·개인정보처리방침';
+    for (const b of btns) b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+  };
+  sync(document.documentElement.lang === 'en' ? 'en' : 'ko');
+  for (const b of btns) b.onclick = () => sync(b.dataset.setLang);
+})();
+</script>
 </body>
 </html>
