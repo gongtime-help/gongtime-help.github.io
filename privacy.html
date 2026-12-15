@@ -45,7 +45,7 @@
 
 <article data-lang="ko">
 <h1>공타임 이용약관·개인정보처리방침</h1>
-<p class="muted">공고일: 2026년 12월 14일 · 시행일: 2026년 12월 21일(그 전까지는 <a href="https://gongtime-help.github.io/privacy-20261211.html">이전 방침</a>이 적용돼요) · 문의: <span id="contact"><a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></span></p>
+<p class="muted">공고일: 2026년 12월 15일 · 시행일: 2026년 12월 22일(그 전까지는 <a href="https://gongtime-help.github.io/privacy-20261221.html">이전 방침</a>이 적용돼요) · 문의: <span id="contact"><a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></span></p>
 
 <h2>1. 한눈에 보기</h2>
 <ul>
@@ -79,6 +79,9 @@
   <tr><td>공지 알림을 켠 안드로이드 기기의 알림 토큰 (Firebase Cloud Messaging)</td><td>계정 서버 (Supabase). 알림은 Google Firebase를 거쳐 전달</td><td>개발자 (알림 보내는 데만 사용). 설정 → "공지 알림 받기"를 끄면 바로 삭제</td></tr>
   <tr><td>광고 식별자 등 광고 관련 정보 (안드로이드)</td><td>Google AdMob</td><td>Google (<a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">구글 광고 정책</a>)</td></tr>
   <tr><td>결제 정보</td><td>Google Play</td><td>각 결제 회사. 개발자는 카드 정보를 받지 않아요</td></tr>
+  <tr><td>로그인할 때와 하루 한 번의 기기 확인: Google Play 무결성 판정(정품 앱·정품 기기 여부, 앱 버전, 앱 접근 위험 앱 종류, Play 프로텍트 상태, 최근 요청 수준)</td><td>계정 서버 (Supabase). 판정은 Google Play를 거쳐 받음</td><td>개발자(공식 앱 확인·부정 사용 방지 목적)</td></tr>
+  <tr><td>앱이 '공식 앱이 아니에요' 화면을 띄울 때 그 화면의 숫자 코드, 앱 버전, Android 버전 번호</td><td>계정 서버 (Supabase), 90일 뒤 삭제</td><td>개발자. 계정·기기 식별자와 연결하지 않음</td></tr>
+  <tr><td>로그인한 계정의 구매 기록: 상품, 상태(이용 중·만료·환불), 만료 시각, 주문 번호, 구매 토큰의 해시값</td><td>계정 서버 (Supabase). 구매 확인을 위해 Google Play에 구매 토큰을 보냄</td><td>나와 개발자(구매 확인·환불 처리 목적)</td></tr>
 </table>
 <p>업적, 공부 잔디, 메모, 타임테이블은 이 기기(와 로그인한 경우 내 계정)에만 저장돼요. 앱은 전화번호, 위치, 연락처를 수집하지 않아요. 게스트로 쓰면(로그인하지 않으면) 계정 서버에는 공지 알림 토큰(알림을 켠 경우), 신고 기록, 자동 필터 기록 말고는 저장되지 않아요. 카메라는 타임랩스 촬영, 공부방, 카메라·마이크 테스트에서만 써요. 마이크는 공부방, 음성 녹음(커뮤니티 글·댓글, 공부방 대화), 카메라·마이크 테스트에서 내가 직접 켰을 때만 써요. 카메라 자리 비움 판정(AI 인증)과 사진의 음란물 판별(올릴 때와, 받은 사진을 보여 주기 전)은 모두 기기 안에서 해요. 이때 카메라 화면·사진·사용 통계를 밖으로 보내지 않아요.</p>
 
@@ -124,7 +127,7 @@
 
 <article data-lang="en">
 <h1>GongTime Terms of Service &amp; Privacy Policy</h1>
-<p class="muted">Announced: December 14, 2026 · Effective: December 21, 2026 (the <a href="https://gongtime-help.github.io/privacy-20261211.html">previous policy</a> applies until then) · Contact: <a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></p>
+<p class="muted">Announced: December 15, 2026 · Effective: December 22, 2026 (the <a href="https://gongtime-help.github.io/privacy-20261221.html">previous policy</a> applies until then) · Contact: <a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></p>
 
 <h2>1. At a Glance</h2>
 <ul>
@@ -158,6 +161,9 @@
   <tr><td>Push notification token (Firebase Cloud Messaging) on Android devices with announcement notifications enabled</td><td>Account server (Supabase); notifications are delivered via Google Firebase</td><td>Developer (only for sending announcements). Deleted immediately if you turn off "Announcement notifications" in Settings</td></tr>
   <tr><td>Advertising ID and ad-related data (Android)</td><td>Google AdMob</td><td>Google (<a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener">Google Ads Policy</a>)</td></tr>
   <tr><td>Payment information</td><td>Google Play</td><td>Payment processors only; the developer never receives card details</td></tr>
+  <tr><td>Device check at sign-in and once a day: Google Play integrity verdict (genuine app and device, app version, kinds of apps that could access the screen, Play Protect status, recent request level)</td><td>Account server (Supabase); the verdict comes through Google Play</td><td>The developer (to confirm the official app and prevent abuse)</td></tr>
+  <tr><td>When the app shows its "not the official app" screen: the number code on that screen, the app version, and the Android version number</td><td>Account server (Supabase), deleted after 90 days</td><td>The developer; not linked to any account or device identifier</td></tr>
+  <tr><td>Purchase records of a logged-in account: product, status (active, expired, refunded), expiry time, order number, a hash of the purchase token</td><td>Account server (Supabase). The purchase token is sent to Google Play to verify the purchase</td><td>You and the developer (to verify purchases and handle refunds)</td></tr>
 </table>
 <p>Achievements, study heatmap, session memos, and timetables are stored only on this device (and in your account if signed in). The app does not collect phone numbers, location, or contacts. If you use the app as a guest (without signing in), nothing is saved on the account server except a push token (if enabled), any submitted reports, and automatic filter records. The camera is used only for timelapse recording, Study Rooms, and "Test camera &amp; mic". The microphone is used only when you turn it on yourself in Study Rooms, voice recordings (community posts/comments and Study Room chat), and "Test camera &amp; mic". Away detection on the camera (AI verification) and explicit-image checks on photos (before posting, and before showing photos you receive) run entirely on your device; no camera frames, photos, or usage statistics are sent out for them.</p>
 
