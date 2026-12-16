@@ -82,6 +82,7 @@
   <tr><td>로그인할 때와 하루 한 번의 기기 확인: Google Play 무결성 판정(정품 앱·정품 기기 여부, 앱 버전, 앱 접근 위험 앱 종류, Play 프로텍트 상태, 최근 요청 수준)</td><td>계정 서버 (Supabase). 판정은 Google Play를 거쳐 받음</td><td>개발자(공식 앱 확인·부정 사용 방지 목적)</td></tr>
   <tr><td>앱이 '공식 앱이 아니에요' 화면을 띄울 때 그 화면의 숫자 코드, 앱 버전, Android 버전 번호</td><td>계정 서버 (Supabase), 90일 뒤 삭제</td><td>개발자. 계정·기기 식별자와 연결하지 않음</td></tr>
   <tr><td>로그인한 계정의 구매 기록: 상품, 상태(이용 중·만료·환불), 만료 시각, 주문 번호, 구매 토큰의 해시값</td><td>계정 서버 (Supabase). 구매 확인을 위해 Google Play에 구매 토큰을 보냄</td><td>나와 개발자(구매 확인·환불 처리 목적)</td></tr>
+  <tr><td>의견 보내기로 보낸 내용: 글, 사진 1장(붙였을 때), 앱 버전, 언어, Android 버전, 로그인했다면 그 계정, 개발자의 답장과 처리 상태. 답장을 받을 수 있도록 기기에 저장한 확인 값의 해시값</td><td>계정 서버 (Supabase). 사진은 공개되지 않는 저장소에 보관. 처리 완료 1년 뒤(처리하지 않았으면 보낸 지 1년 뒤) 삭제</td><td>개발자와 관리자. 답장은 보낸 기기에서만 볼 수 있어요</td></tr>
 </table>
 <p>업적, 공부 잔디, 메모, 타임테이블은 이 기기(와 로그인한 경우 내 계정)에만 저장돼요. 앱은 전화번호, 위치, 연락처를 수집하지 않아요. 게스트로 쓰면(로그인하지 않으면) 계정 서버에는 공지 알림 토큰(알림을 켠 경우), 신고 기록, 자동 필터 기록 말고는 저장되지 않아요. 카메라는 타임랩스 촬영, 공부방, 카메라·마이크 테스트에서만 써요. 마이크는 공부방, 음성 녹음(커뮤니티 글·댓글, 공부방 대화), 카메라·마이크 테스트에서 내가 직접 켰을 때만 써요. 카메라 자리 비움 판정(AI 인증)과 사진의 음란물 판별(올릴 때와, 받은 사진을 보여 주기 전)은 모두 기기 안에서 해요. 이때 카메라 화면·사진·사용 통계를 밖으로 보내지 않아요.</p>
 
@@ -119,6 +120,7 @@
   <li>월간 정기 결제는 다음 결제일 24시간 전까지 Google Play 스토어 → <b>결제 및 정기 결제</b>에서 언제든 해지할 수 있으며, 해지 후에도 이미 결제한 기간 끝까지 이용할 수 있어요.</li>
   <li>같은 구글 계정이면 앱을 다시 설치해도 구매 내역이 복원돼요(설정 → 구매 복원). 환불은 Google Play 환불 정책을 따라요.</li>
   <li>안드로이드 무료 사용자는 Google AdMob <b>보상형(리워드) 광고</b>를 끝까지 시청하면 일부 PRO 기능을 1회 또는 정해진 시간(3시간·24시간) 동안 무료로 체험할 수 있어요.</li>
+  <li>법이 허용하는 경우를 빼고, 앱을 역설계·디컴파일·변조하거나 다시 포장해 배포하거나, 유료 기능·광고·결제 확인을 우회하면 안 돼요. 변조된 앱에서는 로그인과 유료 기능이 동작하지 않을 수 있어요.</li>
 </ul>
 
 <h2>7. 바뀌는 경우</h2>
@@ -164,6 +166,7 @@
   <tr><td>Device check at sign-in and once a day: Google Play integrity verdict (genuine app and device, app version, kinds of apps that could access the screen, Play Protect status, recent request level)</td><td>Account server (Supabase); the verdict comes through Google Play</td><td>The developer (to confirm the official app and prevent abuse)</td></tr>
   <tr><td>When the app shows its "not the official app" screen: the number code on that screen, the app version, and the Android version number</td><td>Account server (Supabase), deleted after 90 days</td><td>The developer; not linked to any account or device identifier</td></tr>
   <tr><td>Purchase records of a logged-in account: product, status (active, expired, refunded), expiry time, order number, a hash of the purchase token</td><td>Account server (Supabase). The purchase token is sent to Google Play to verify the purchase</td><td>You and the developer (to verify purchases and handle refunds)</td></tr>
+  <tr><td>Feedback you send: the text, 1 photo (if attached), app version, language, Android version, your account if signed in, and the developer's reply and status. A hash of the check value saved on your device so it can receive the reply</td><td>Account server (Supabase). Photos are kept in non-public storage. Deleted 1 year after being resolved (or 1 year after sending if never resolved)</td><td>The developer and admins. Replies can be seen only on the device that sent the feedback</td></tr>
 </table>
 <p>Achievements, study heatmap, session memos, and timetables are stored only on this device (and in your account if signed in). The app does not collect phone numbers, location, or contacts. If you use the app as a guest (without signing in), nothing is saved on the account server except a push token (if enabled), any submitted reports, and automatic filter records. The camera is used only for timelapse recording, Study Rooms, and "Test camera &amp; mic". The microphone is used only when you turn it on yourself in Study Rooms, voice recordings (community posts/comments and Study Room chat), and "Test camera &amp; mic". Away detection on the camera (AI verification) and explicit-image checks on photos (before posting, and before showing photos you receive) run entirely on your device; no camera frames, photos, or usage statistics are sent out for them.</p>
 
@@ -201,6 +204,7 @@
   <li>Monthly subscriptions can be canceled anytime at least 24 hours before the next billing date in Google Play Store → <b>Payments &amp; subscriptions</b>; access continues through the end of the paid period.</li>
   <li>Purchases made with the same Google account can be restored after reinstalling (Settings → Restore purchases). Refunds follow Google Play's refund policy.</li>
   <li>Free Android users may watch Google AdMob <b>rewarded ads</b> in full to try select PRO features once or for a set duration (3 hours or 24 hours).</li>
+  <li>Except where the law allows it, do not reverse engineer, decompile or modify the app, repackage or redistribute it, or circumvent its paid features, ads or purchase checks. Sign-in and paid features may not work in a modified app.</li>
 </ul>
 
 <h2>7. Changes to This Policy</h2>
