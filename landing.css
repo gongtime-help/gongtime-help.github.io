@@ -43,6 +43,9 @@ section p { max-width: 36rem; margin: 16px 0 0; color: var(--muted); }
 .status { padding-top: 20px; border-top: 1px solid var(--line); font-size: .98rem; }
 .status a { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .phone { width: 300px; justify-self: center; border: 1px solid var(--line); border-radius: 28px; }
+video.phone { display: block; height: auto; }
+figure { justify-self: center; margin: 0; }
+figcaption { margin-top: 10px; color: var(--muted); font-size: .85rem; text-align: center; }
 .flip { grid-template-columns: 300px minmax(0, 1fr); }
 .flip .phone { grid-row: 1; }
 .lead { margin-bottom: 28px; }
