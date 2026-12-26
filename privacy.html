@@ -45,15 +45,16 @@
 
 <article data-lang="ko">
 <h1>공타임 이용약관·개인정보처리방침</h1>
-<p class="muted">공고일: 2026년 12월 22일 · 시행일: 2026년 12월 29일(그 전까지는 <a href="https://gongtime-help.github.io/privacy-20261228.html">이전 방침</a>이 적용돼요) · 문의: <span id="contact"><a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></span></p>
+<p class="muted">공고일: 2026년 12월 26일 · 시행일: 2027년 1월 2일(그 전까지는 <a href="https://gongtime-help.github.io/privacy-20261229.html">이전 방침</a>이 적용돼요) · 문의: <span id="contact"><a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></span></p>
 
 <h2>1. 한눈에 보기</h2>
 <ul>
   <li>공부 기록과 타임랩스 영상은 기본적으로 <b>내 기기에만</b> 저장돼요.</li>
   <li>구글 드라이브를 연결하면 기록과 영상, 오답노트 사진이 <b>내 구글 드라이브의 숨은 앱 폴더</b>에 저장돼요. 개발자는 이 내용을 볼 수 없어요.</li>
   <li>카카오·네이버·구글·이메일로 <b>로그인</b>하면 닉네임, 커뮤니티 ID, 공부 기록(영상 제외)이 계정 서버(Supabase)에 저장돼요. 다른 기기에서 이어 쓰기 위해서예요.</li>
+  <li>커뮤니티 글·댓글 쓰기, 좋아요·투표, 공부방 만들기·입장·대화, 친구 신청·1:1 대화, 응원, 랭킹, 챌린지, 프로필·닉네임 등록 등 다른 사람에게 보이는 활동은 <b>로그인한 계정</b>만 이용할 수 있어요. 글과 공부방 목록 보기, 타이머, 타임랩스 촬영, 플래너, 기기끼리 연동, 내 글 삭제와 탈퇴는 로그인 없이 그대로 이용할 수 있어요.</li>
   <li>공부방 카메라 영상은 기본적으로 같은 방 사람에게 <b>기기끼리 직접</b> 전송되고 어디에도 저장되지 않아요. 단, 참여자가 해당 방에서 <b>파티 타임랩스 녹화</b>(최대 4명이 한 영상에 담기는 기능)에 직접 동의한 동안에만 동의한 참여자의 영상·정지 사진·닉네임·과목이 촬영자의 기기(및 Google Drive 자동 백업을 켠 경우 촬영자의 Drive)에 저장될 수 있으며 언제든 철회할 수 있어요.</li>
-  <li>커뮤니티 글·댓글·사진·음성 녹음·파일, 공부방 목록과 대화는 <b>공타임 전용 중계 서버(개발자 운영)</b>에 올라가서 누구나 볼 수 있어요. 친구와의 1:1 대화는 암호화돼서 두 사람만 읽을 수 있어요.</li>
+  <li>커뮤니티 글·댓글·사진·음성 녹음·파일, 공부방 목록과 대화는 <b>공타임 전용 중계 서버(개발자 운영)</b>에 올라가서 누구나 볼 수 있어요. 익명으로 올린 글·댓글도 어느 계정이 썼는지 알 수 있게 그 공개키가 계정 서버에 남지만, 다른 이용자와 운영자에게는 보이지 않아요. 친구와의 1:1 대화는 암호화돼서 두 사람만 읽을 수 있어요.</li>
   <li>안드로이드 앱에는 Google AdMob 광고(배너·전면·네이티브·보상형)가 나와요.</li>
 </ul>
 
@@ -76,6 +77,8 @@
   <tr><td>신고 내용: 방 이름, 닉네임, 상대와 신고자의 ID, 사유, 화면 캡처 1장(공부방) 또는 글 내용(커뮤니티)</td><td>계정 서버 (Supabase)</td><td>개발자와 관리자</td></tr>
   <tr><td>자동 필터 기록: 올리려던 사진이 음란물 필터에 걸리거나 도배 한도를 넘겼을 때 내 ID·닉네임·장소·사유(필터 점수 또는 반복한 문구 앞부분). 사진은 보내지 않아요</td><td>계정 서버 (Supabase)</td><td>개발자와 관리자</td></tr>
   <tr><td>앱 전체 차단 기록: 차단된 사람의 ID·닉네임, 차단한 관리자, 사유, 차단 당시 그 사람의 공개 글·댓글 사본과 받은 신고 기록, 화면 캡처 1장(있을 때)</td><td>계정 서버 (Supabase)</td><td>관리자만</td></tr>
+  <tr><td>커뮤니티 공개키와 계정 연결: 로그인한 계정의 공개키와 익명 글·댓글을 올릴 때 만든 공개키(익명 글·댓글의 비밀키는 기기에만 남고 서버에 올라가지 않아요)</td><td>계정 서버 (Supabase). 중계 서버의 검사 프로그램에는 계정이 누구인지 보내지 않고 공개키별 차단 여부·새 계정 제한 만료 시각·새 계정 기간 동안 같은 계정의 열쇠를 함께 세기 위한 일방향 값만 전달해요. 계정을 삭제하면 연결 정보도 함께 삭제돼요</td><td>다른 이용자와 운영자에게는 보이지 않아요. 개발자는 운영 규칙 위반을 처리하거나 서버에서 차단을 적용할 때 볼 수 있어요</td></tr>
+  <tr><td>서버 차단 목록: 앱 전체에서 차단된 계정의 사용자 번호·공개키와 차단한 관리자</td><td>계정 서버 (Supabase) 및 중계 서버 검사 프로그램(공개키와 차단 여부만). 계정을 삭제해도 차단 기록은 유지되며 계정 연결만 끊겨요</td><td>개발자(서버 관리·차단 적용 목적). 익명 글을 차단할 때 공개되는 차단 목록에는 그 글의 공개키만 들어가며 운영자에게도 작성자 계정은 알려지지 않아요</td></tr>
   <tr><td>공지 알림을 켠 안드로이드 기기의 알림 토큰 (Firebase Cloud Messaging)</td><td>계정 서버 (Supabase). 알림은 Google Firebase를 거쳐 전달</td><td>개발자 (알림 보내는 데만 사용). 설정 → "공지 알림 받기"를 끄면 바로 삭제</td></tr>
   <tr><td>광고 식별자 등 광고 관련 정보 (안드로이드)</td><td>Google AdMob</td><td>Google (<a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">구글 광고 정책</a>)</td></tr>
   <tr><td>결제 정보</td><td>Google Play</td><td>각 결제 회사. 개발자는 카드 정보를 받지 않아요</td></tr>
@@ -97,7 +100,7 @@
 <ul>
   <li><b>계정 탈퇴</b>: 설정 → "계정 탈퇴"를 누르면 닉네임, 커뮤니티 글·댓글, 공부방의 방이 바로 공타임 앱에서 다른 사람에게 보이지 않아요. 7일 안에 다시 가입하면 그대로 돌아와요. "지금 바로 완전히 삭제"를 고르면 기다리지 않고 이 기기가 바로 중계 서버에 삭제를 요청한 뒤, 로그인한 계정이면 계정 서버의 정보도 지워요.</li>
   <li><b>로그인한 계정의 7일 뒤 삭제</b>: 7일이 지나면 계정 서버가 보통 1시간 안에 그 계정의 커뮤니티 키로 공타임 전용 중계 서버에 내가 올린 글·댓글·사진·투표·좋아요·공부방 대화·1:1 대화·친구 신청·초대·닉네임·프로필·방 목록의 삭제를 요청하고, 그다음 계정 서버의 정보(로그인 정보, 닉네임, 커뮤니티 ID, 공부 기록 등)를 지워요. 앱을 지웠어도 그렇게 돼요. 서버 작업이 실패하면 매시간 다시 하고, 그래도 안 되면 8일째에 계정 정보만 지워요. 그래서 탈퇴 7일 뒤 삭제를 시작해 늦어도 9일 안에 계정 서버의 정보가 지워져요.</li>
-  <li><b>서버가 지울 수 없는 것</b>: 익명으로 올린 글·댓글과 로그인하지 않고 탈퇴한 경우는 키가 그 기기에만 있어서 서버가 지울 수 없어요. 앱을 지우기 전에 "지금 바로 완전히 삭제"를 고르거나, 7일이 지난 뒤 그 기기에서 앱을 한 번 켜야 삭제 요청이 나가요.</li>
+  <li><b>서버가 지울 수 없는 것</b>: 익명으로 올린 글·댓글은 규칙 위반 처리를 위해 어느 계정이 썼는지 <b>공개키</b>만 계정 서버에 연결돼 있고, 중계 서버에 삭제를 요청하는 데 필요한 <b>비밀키</b>는 그 기기에만 있어서 서버가 대신 지울 수 없어요(로그인하지 않고 예전에 쓴 글도 마찬가지예요). 앱을 지우기 전에 "지금 바로 완전히 삭제"를 고르거나, 7일이 지난 뒤 그 기기에서 앱을 한 번 켜야 삭제 요청이 나가요.</li>
   <li><b>남을 수 있는 것</b>: 다른 사람이 이미 받아 간 사본이나 삭제 전에 저장된 백업은 남을 수 있어요.</li>
   <li><b>기기의 기록</b>: 기록 화면에서 하나씩 지우거나, 앱을 삭제하면 모두 지워져요.</li>
   <li><b>구글 드라이브의 기록</b>: 구글 드라이브 → 설정 → 앱 관리에서 "공타임"의 숨은 앱 데이터를 삭제할 수 있어요.</li>
@@ -108,7 +111,8 @@
   <li>욕설, 비방, 괴롭힘, 차별, 음란하거나 폭력적인 내용, 광고·도배, 불법 정보는 올리면 안 돼요.</li>
   <li>공부방 카메라에는 공부하는 모습만 비춰 주세요. 다른 사람을 허락 없이 찍거나, 다른 사람의 영상을 녹화해서 퍼뜨리면 안 돼요.</li>
   <li>다른 사람의 개인정보(실명, 연락처, 학교, 사진 등)를 올리면 안 돼요.</li>
-  <li>규칙을 어긴 사람은 누구나 신고하거나 차단할 수 있어요. 신고가 들어오면 개발자가 확인한 뒤 그 사람을 앱 전체에서 보이지 않게 할 수 있어요. 방장은 자기 방에서 내보내거나 영구 추방할 수 있어요.</li>
+  <li>규칙을 어긴 사람은 누구나 신고하거나 차단할 수 있어요. 신고가 들어오면 개발자나 관리자가 확인한 뒤 그 사람을 앱 전체에서 보이지 않게 하고, 계정 서버와 중계 서버에서 해당 계정의 글·댓글·대화 등의 등록을 막을 수 있어요. 같은 계정으로 새 키를 만들거나 익명으로 올려도 막혀요. 방장은 자기 방에서 내보내거나 영구 추방할 수 있어요.</li>
+  <li>다른 사람에게 보이는 커뮤니티·공부방·친구·랭킹·챌린지·프로필·닉네임 기능은 로그인한 계정만 쓸 수 있어요. 새로 가입한 계정은 가입 후 <b>24시간 동안</b> 커뮤니티 글 3개, 댓글 20개까지 쓸 수 있고, 글·댓글·공부방 대화에 사진·음성 녹음·파일을 붙일 수 없어요(공부방 카메라와 프로필 사진은 제외).</li>
   <li>커뮤니티와 공부방은 <b>만 14세 이상</b>만 쓸 수 있어요.</li>
   <li>올린 글의 책임은 글쓴이에게 있어요. 글은 중계 서버로 바로 올라가서 개발자가 모든 글을 미리 검사하지 못해요.</li>
 </ol>
@@ -128,15 +132,16 @@
 
 <article data-lang="en">
 <h1>GongTime Terms of Service &amp; Privacy Policy</h1>
-<p class="muted">Announced: December 22, 2026 · Effective: December 29, 2026 (the <a href="https://gongtime-help.github.io/privacy-20261228.html">previous policy</a> applies until then) · Contact: <a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></p>
+<p class="muted">Announced: December 26, 2026 · Effective: January 2, 2027 (the <a href="https://gongtime-help.github.io/privacy-20261229.html">previous policy</a> applies until then) · Contact: <a href="mailto:gongtime.help@gmail.com">gongtime.help@gmail.com</a></p>
 
 <h2>1. At a Glance</h2>
 <ul>
   <li>Study records and timelapse videos are stored <b>only on your device</b> by default.</li>
   <li>If you connect Google Drive, your records, videos and mistake-note photos are stored in a <b>hidden app folder in your own Google Drive</b>. The developer cannot view this data.</li>
   <li>When you <b>sign in</b> (Google, email, Kakao, or Naver), your nickname, community ID, and study records (excluding videos) are stored on the account server (Supabase) so you can continue across devices.</li>
+  <li>Actions visible to other users — writing community posts or comments, likes, votes, creating/joining Study Rooms and chatting, friend requests, 1:1 chats, cheers, Ranking, challenges, profiles, and nicknames — require a <b>signed-in account</b>. Browsing posts and Study Room lists, the timer, timelapse recording, planner, direct device sync, deleting your own posts, and deleting your account continue to work without signing in.</li>
   <li>Study Room camera video is transmitted <b>peer-to-peer directly</b> to people in the same room and is not stored by default. Only while a participant explicitly consents in that room to <b>Party timelapse recording</b> (up to 4 people in one video) may their video, still snapshots, nickname, and subject be included on the recorder's device (and the recorder's Google Drive if auto-backup is enabled); consent can be withdrawn at any time.</li>
-  <li>Community posts, comments, photos, voice recordings, and files, as well as Study Room listings and chat, are published to <b>GongTime's own relays (run by the developer)</b> and are visible to anyone. 1:1 chats with friends are encrypted so only the two of you can read them.</li>
+  <li>Community posts, comments, photos, voice recordings, and files, as well as Study Room listings and chat, are published to <b>GongTime's own relays (run by the developer)</b> and are visible to anyone. For anonymous posts and comments, the public key is linked to your account on the account server, but it is never shown to other users or admins. 1:1 chats with friends are encrypted so only the two of you can read them.</li>
   <li>The Android app displays Google AdMob ads (banner, interstitial, native, and rewarded).</li>
 </ul>
 
@@ -159,6 +164,8 @@
   <tr><td>Reports: room name, nickname, reported user's and reporter's IDs, reason, 1 screen capture (Study Room) or post content (Community)</td><td>Account server (Supabase)</td><td>Developer and admins</td></tr>
   <tr><td>Automatic filter records: when a photo you try to post is caught by the explicit-image filter or you exceed the anti-spam limit — your ID, nickname, place, and reason (filter score or the start of the repeated text). The photo itself is not sent</td><td>Account server (Supabase)</td><td>Developer and admins</td></tr>
   <tr><td>App-wide ban records: banned user's ID and nickname, banning admin, reason, snapshot of their public posts/comments and past reports at the time of the ban, and 1 screen capture (if any)</td><td>Account server (Supabase)</td><td>Admins only</td></tr>
+  <tr><td>Community public key and account link: your signed-in account's public key and the public keys generated for anonymous posts and comments (the private keys of anonymous posts/comments stay only on your device and are never uploaded)</td><td>Account server (Supabase). The relay gate program never receives your account identity; it receives only each public key's ban status, new-account limit expiry time, and a one-way value used only during the 24-hour new-account period to count posts/comments across keys of the same account. Deleted automatically when your account is deleted</td><td>Not visible to other users or admins. The developer may view it only when handling rule violations or enforcing server-side bans</td></tr>
+  <tr><td>Server-side ban list: the user ID and public keys of accounts banned app-wide, and the admin who acted</td><td>Account server (Supabase) and relay gate program (public keys and ban status only). Ban records remain after account deletion with the account link cleared</td><td>Developer (for server administration and ban enforcement). When banning an anonymous post, only that post's public key is added to the public ban list, and the author's account is not disclosed even to admins</td></tr>
   <tr><td>Push notification token (Firebase Cloud Messaging) on Android devices with announcement notifications enabled</td><td>Account server (Supabase); notifications are delivered via Google Firebase</td><td>Developer (only for sending announcements). Deleted immediately if you turn off "Announcement notifications" in Settings</td></tr>
   <tr><td>Advertising ID and ad-related data (Android)</td><td>Google AdMob</td><td>Google (<a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener">Google Ads Policy</a>)</td></tr>
   <tr><td>Payment information</td><td>Google Play</td><td>Payment processors only; the developer never receives card details</td></tr>
@@ -180,7 +187,7 @@
 <ul>
   <li><b>Account deletion</b>: Using Settings → "Delete account" immediately hides your nickname, community posts/comments, and Study Rooms from others in GongTime. Rejoining within 7 days restores them. Choosing "Permanently delete right away" makes this device send deletion requests to the relays without waiting, then deletes your account server data if you are signed in.</li>
   <li><b>Signed-in accounts after 7 days</b>: Once 7 days have passed, usually within an hour the account server uses your account's community key to request deletion of your posts, comments, photos, votes, likes, Study Room chat, 1:1 chats, friend requests, invites, nickname, profile, and room listings from GongTime's own relays, and then deletes your account server data (sign-in info, nickname, community ID, study logs, and so on). This happens even if you have uninstalled the app. If the server job fails, it retries every hour; if it still cannot finish, only the account data is deleted on day 8. Deletion therefore starts 7 days after you leave, and your account server data is gone within 9 days at the latest.</li>
-  <li><b>What the server cannot delete</b>: Anonymous posts/comments, and deletions made without signing in, are signed with a key that exists only on that device, so the server cannot delete them. Choose "Permanently delete right away" before uninstalling, or open the app on that device once after 7 days, so the deletion requests are sent.</li>
+  <li><b>What the server cannot delete</b>: For anonymous posts and comments, only the <b>public key</b> is linked to your account on the account server for rule enforcement; the <b>private key</b> needed to sign deletion requests stays only on that device, so the server cannot delete them for you (the same applies to posts made without signing in). Choose "Permanently delete right away" before uninstalling, or open the app on that device once after 7 days, so the deletion requests are sent.</li>
   <li><b>What may remain</b>: Copies already fetched by other users, or backups taken before deletion, may remain.</li>
   <li><b>Device records</b>: Delete individual entries in Records, or uninstall the app to remove all local data.</li>
   <li><b>Google Drive records</b>: Open Google Drive → Settings → Manage Apps and delete the hidden app data for "GongTime" (공타임).</li>
@@ -191,7 +198,8 @@
   <li>Do not post profanity, defamation, harassment, discrimination, explicit or violent content, ads/spam, or illegal material.</li>
   <li>Only show yourself studying on the Study Room camera. Do not film others without permission or record and redistribute other users' video.</li>
   <li>Do not post anyone's personal information (real name, contact info, school, photos, etc.).</li>
-  <li>Anyone may report or block users who violate these rules. After reviewing a report, the developer or admins may hide that user across the entire app. Room hosts may kick or permanently ban users from their room.</li>
+  <li>Anyone may report or block users who violate these rules. After reviewing a report, the developer or admins may hide that user across the entire app and block that account on the account server and relays from publishing posts, comments, or chats — even if they create a new key or post anonymously on the same account. Room hosts may kick or permanently ban users from their room.</li>
+  <li>Features visible to others (Community posting/commenting, Study Room participation, friends, Ranking, challenges, profiles, and nicknames) require signing in. For the first <b>24 hours</b> after signing up, a new account is limited to 3 community posts and 20 comments, and cannot attach photos, voice recordings, or files to posts, comments, or Study Room chat (Study Room camera and profile photos are unaffected).</li>
   <li>Community and Study Rooms are for users aged <b>14 and older</b>.</li>
   <li>Authors are responsible for what they post. Because posts go straight to relays, the developer cannot pre-screen every post.</li>
 </ol>
